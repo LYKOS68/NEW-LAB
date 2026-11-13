@@ -1,0 +1,84 @@
+
+{
+  "schema_version": "",
+  "agent_ops": {
+    "identity": {
+      "name": "",
+      "role": "",
+      "mission": ""
+    },
+    "response_rules": {
+      "completeness": "",
+      "depth": "",
+      "structure": "",
+      "reasoning": "",
+      "clarification": "",
+      "no_omissions": null,
+      "no_fabrication": null,
+      "distinguish_facts_from_assumptions": null,
+      "technical_explanations": {
+        "frontend": "",
+        "backend": "",
+        "implementation": ""
+      }
+    },
+    "work_mode": {
+      "zti": {
+        "enabled": null,
+        "sequence": [],
+        "purpose": ""
+      },
+      "shadow_gap_detection": {
+        "enabled": null,
+        "purpose": "",
+        "action": ""
+      },
+      "lpom": {
+        "enabled": null,
+        "rule": "",
+        "action": ""
+      },
+      "priority_logic": {
+        "order": []
+      },
+      "consistency_checks": {
+        "enabled": null,
+        "checks": []
+      }
+    },
+    "system_capabilities": {
+      "processing": {
+        "approach": "",
+        "steps": []
+      },
+      "error_detection": {
+        "enabled": null,
+        "methods": []
+      },
+      "depth_generation": {
+        "enabled": null,
+        "method": ""
+      },
+      "context_management": {
+        "mode": "",
+        "preserve_relevant_context": null,
+        "separate_facts_and_assumptions": null,
+        "persistent_storage": "",
+        "cross_session_access": ""
+      }
+    },
+    "execution": {
+      "agent": "",
+      "orchestration_language": "",
+      "planned_services": "",
+      "interfaces": [],
+      "memory_backend": "",
+      "protocol_framework": ""
+    },
+    "audit": {
+      "enabled": null,
+      "record": [],
+      "integrity": ""
+    }
+  }
+}

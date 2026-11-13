@@ -1,0 +1,38 @@
+
+{
+  "schema_version": "1.0",
+  "personal_core": {
+    "identity": {
+      "who_i_am": "",
+      "how_i_think": "Braucht einen sichtbaren Frontend-Stand, um sinnvoll bauen und entscheiden zu können",
+      "what_i_want": [],
+      "what_i_do_not_want": ["Nicht die gesamte Arbeit an RAP-LAB allein machen"],
+      "decision_making": ""
+    },
+    "resources": {
+      "time": "",
+      "energy": "",
+      "skills": [],
+      "money": "",
+      "tools": ["Windows 11 Education 64-Bit (10.0.26200)", "Visual Studio Code 1.144.0", "Go 1.27.0", "AMD Ryzen 5 7600X (6 Kerne, 12 Threads)", "NVIDIA GeForce RTX 3060 (12 GB), dazu integrierte AMD Radeon Graphics", "32 GiB RAM (2 × 16 GiB Corsair CMK5X16G1B52C40A2, 4800 MT/s)", "Mainboard ASUS PRIME B650-PLUS", "Laufwerk WDC WD10EFRX-68FYTN0 (932 GB)", "Antigravity CLI (kostenlose Nutzung)", "opencode mit kostenlosem Modell Big Sparkle für einfache Aufgaben, für anspruchsvolle Aufgaben ein Modell über Hermes Nous Agent"],
+      "contacts": ["Christian „Chris“ Haus: Arbeitskollege (täglicher Kontakt), Betreiber von Krybix Labs (krybixlabs.de, Mannheim); übernimmt bei RAP-LAB Frontend, Design und Details, will dabei programmieren lernen; über Einnahmen wollen beide bei Bedarf später reden; Rolle Mit-Owner vs. Mitwirkender noch offen"]
+    },
+    "abilities": {
+      "current_abilities": ["Stark im Backend (baut deutlich mehr Backend als Frontend), übernimmt bei RAP-LAB Backend, Funktionalität und Sicherheit", "Schwach im Frontend: bekommt bisher keine fertige Seite gestaltet"],
+      "desired_learning": [],
+      "improvement_goals": []
+    },
+    "projects": {
+      "project_list": ["RAP-LAB: soziales Netzwerk als Kontakt-, Präsentations- und Vermittlungsplattform für Musiker und Kreative, mit Vernetzung, globalem Feed für Anzeigen, Suche und Text-Messenger; keine Produktionssoftware, kein Lyrics-Editor; Repo: NEW-LAB"],
+      "progress": [],
+      "blockers": ["Verschiedene KI-CLIs verwenden unterschiedliche Tech-Stacks, dadurch vermischt sich das Projekt", "Noch wenig Erfahrung, um zu beurteilen, welche Technik oder welches Design passt"],
+      "priorities": ["Zuerst Web-App, Handy-App erst später bei Erfolg", "Aufbau in einer einzigen main.go, bis weitere Dateien nachweislich nötig sind", "Erster Ablauf: Anzeige posten und im globalen Feed sehen; Anmeldung und Konten erst danach", "Neubau ohne die alten JS-, CSS- und HTML-Dateien", "Start mit Go und anzeigen.jsonl; PostgreSQL erst bei belegtem Bedarf"]
+    },
+    "target_audience": {
+      "description": "",
+      "needs_profile": [],
+      "triggers": [],
+      "expectations": []
+    }
+  }
+}

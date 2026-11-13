@@ -1,0 +1,40 @@
+Lege in `BRANDING.md` folgende verbindliche Bildbibliothek fest. Alle Angaben in Pixeln, jeweils Breite × Höhe.
+
+### **1. Markenbilder und Hintergründe**
+
+| Bilddatei                 | Größe       | Format          |
+| ------------------------- | ----------- | --------------- |
+| Logo mit Krone            | 1200 × 1200 | PNG/WebP        |
+| Schriftzug RAP-LAB        | 1600 × 500  | PNG transparent |
+| Kronensymbol              | 512 × 512   | PNG transparent |
+| Hintergrund Leder Schwarz | 1920 × 1080 | WebP            |
+| Hintergrund Leder Grün    | 1920 × 1080 | WebP            |
+| Hintergrund Leder Blau    | 1920 × 1080 | WebP            |
+| Titelbild Desktop         | 1920 × 800  | WebP            |
+| Titelbild Mobil           | 750 × 1200  | WebP            |
+
+### **2. Benutzeroberfläche und Inhalte**
+
+| Bilddatei               | Größe      | Format  |
+| ----------------------- | ---------- | ------- |
+| Profilbild              | 512 × 512  | WebP    |
+| Profil-Platzhalter      | 512 × 512  | PNG     |
+| Titelbild Profil        | 1600 × 500 | WebP    |
+| Anzeigenbild            | 1200 × 900 | WebP    |
+| Anzeigen-Platzhalter    | 800 × 600  | WebP    |
+| Kategorie-Symbole       | 256 × 256  | SVG/PNG |
+| Favoriten-Symbol        | 64 × 64    | SVG     |
+| Navigationssymbole      | 64 × 64    | SVG     |
+| Nachrichten-Platzhalter | 800 × 600  | WebP    |
+
+### **3. Verbindliche Regeln**
+
+- Logos niemals verzerren oder abschneiden.
+- Transparente Logos immer zusätzlich bereitstellen.
+- Bilder grundsätzlich für Mobilgeräte und Desktop optimieren.
+- Einheitliche Bildverhältnisse je Verwendung einhalten.
+- WebP für Fotos, SVG für Symbole und PNG für Transparenz verwenden.
+- Originaldateien unverändert aufbewahren.
+- Neue Bildgrößen und Bildtypen nur nach deiner Freigabe aufnehmen.
+
+**Ergänze außerdem:** Jede Bilddatei erhält einen festen Namen, einen Verwendungszweck, eine Mindestauflösung und einen festgelegten Speicherpfad unter `static/img/`.
