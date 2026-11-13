@@ -1,0 +1,33 @@
+# Erlaubt-Liste: Im Root wird alles ignoriert, was hier nicht freigegeben ist.
+# Neue Datei oder neuer Ordner im Root -> hier eine "!"-Zeile ergaenzen, sonst wird sie nicht gepusht.
+/*
+
+# --- Git ---
+!/.gitignore
+!/.gitattributes
+
+# --- Projekt ---
+!/CLAUDE.md
+!/README.md
+!/LICENSE
+
+# --- Backend (Roman) ---
+!/main.go
+!/go.mod
+
+# --- Frontend (Chris) ---
+!/web/
+
+# --- Bilder ---
+!/img/
+
+# --- Doku, Regeln, Werkzeuge ---
+!/docs/
+
+# --- Nie pushen, auch nicht in Unterordnern ---
+*.exe
+anzeigen.jsonl
+
+# Bewusst NICHT freigegeben (bleiben lokal):
+#   .impeccable/              Design-Pruefwerkzeug, siehe .impeccable/readthis.txt
+#   NEW-LAB.code-workspace    VS-Code-Arbeitsbereich

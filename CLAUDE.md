@@ -27,7 +27,7 @@ Stand: Sauberer Neubau, noch kein Code. Gearbeitet wird ausschließlich in diese
 
 ## Arbeitsregeln
 
-Verbindlich ist ZG-1, Version 1.0 (`C:\Users\RPC\dev\rap-app\my-space\__source-docs\working\zusammenarbeit-gesetze.md`), ergänzt durch `ARBEITSWEISE.md` im selben Ordner. Kernpunkte:
+Verbindlich ist ZG-1, Version 1.0 (`docs/working/zusammenarbeit-gesetze.md`), ergänzt durch `docs/working/ARBEITSWEISE.md`; bei Konflikten gilt `docs/working/entwicklungsphilo.txt`. Kernpunkte:
 
 - Roman bestimmt Ziel, Umfang, Freigaben und was als „fertig“ gilt. Die KI schlägt vor und beweist, startet nichts ohne Freigabe.
 - Unklar: nachfragen, nicht raten. Folgeaufgaben notieren und vorlegen, nicht ungefragt erledigen.
