@@ -1,31 +1,36 @@
 @echo off
 setlocal enabledelayedexpansion
 
-:: Wechsle direkt in den Root-Ordner (Ort dieses Skripts)
+:: Zunaechst in das Verzeichnis dieses Skripts wechseln
 cd /d "%~dp0"
 
-echo ======================================================
-echo   GitHub 1:1 Synchronisation & Push
-echo   Zielordner: %CD%
-echo ======================================================
-echo.
+:: Ermittle das Git-Root-Verzeichnis (egal wie tief das Skript im Repository liegt)
+for /f "tokens=*" %%i in ('git rev-parse --show-toplevel 2^>nul') do set GIT_ROOT=%%i
 
-:: Pruefen, ob ein Git-Repository existiert
-if not exist ".git" (
-    echo [FEHLER] Kein Git-Repository (.git) in diesem Verzeichnis gefunden!
-    echo Bitte stelle sicher, dass dieses Skript im Root-Ordner liegt.
+if "%GIT_ROOT%"=="" (
+    echo [FEHLER] Kein Git-Repository gefunden (weder hier noch in uebergeordneten Ordnern)!
     pause
     exit /b 1
 )
+
+:: In das Root-Verzeichnis wechseln (damit git add -A wirklich den gesamten Root erfasst)
+cd /d "%GIT_ROOT%"
+
+echo ======================================================
+echo   GitHub 1:1 Synchronisation & Push
+echo   Root-Ordner: %CD%
+echo   Skript-Pfad: %~dp0
+echo ======================================================
+echo.
 
 :: Aktuellen Branch ermitteln
 for /f "tokens=*" %%b in ('git branch --show-current 2^>nul') do set CURRENT_BRANCH=%%b
 if "%CURRENT_BRANCH%"=="" set CURRENT_BRANCH=main
 echo Aktueller Branch: %CURRENT_BRANCH%
 
-:: Alle Aenderungen inkl. neuer und geloeschter Dateien stagen (1:1)
+:: Alle Aenderungen im gesamten Repository 1:1 erfassen (Neu, Modifiziert, Geloescht)
 echo.
-echo 1. Erfasse alle Aenderungen (git add -A)...
+echo 1. Erfasse alle Aenderungen im Root-Ordner (git add -A)...
 git add -A
 
 :: Pruefen, ob Aenderungen zum Committen vorhanden sind
@@ -54,7 +59,7 @@ echo 3. Synchronisiere mit origin/%CURRENT_BRANCH% (pull --rebase)...
 git pull --rebase origin %CURRENT_BRANCH%
 if %ERRORLEVEL% neq 0 (
     echo.
-    echo [WARNUNG] Pull / Rebase ist fehlgeschlagen. Bitte pruefe 'git status'.
+    echo [WARNUNG] Pull / Rebase fehlgeschlagen. Bitte pruefe 'git status'.
     pause
     exit /b 1
 )

@@ -1,8 +1,9 @@
 <#
 .SYNOPSIS
-    Synchronisiert den aktuellen Root-Ordner 1:1 mit dem Remote-Repository auf GitHub.
+    Synchronisiert den gesamten Root-Ordner 1:1 mit dem Remote-Repository auf GitHub.
 .DESCRIPTION
-    Staged alle neuen, veraenderten und geloeschten Dateien (git add -A),
+    Ermittelt automatisch das Git-Root-Verzeichnis (egal wo dieses Skript im Repository liegt),
+    staged alle neuen, veraenderten und geloeschten Dateien (git add -A),
     erstellt einen Commit mit Zeitstempel oder uebergebener Nachricht,
     zieht eventuelle Aenderungen per Rebase und pusht den aktuellen Branch.
 .PARAMETER Message
@@ -16,33 +17,38 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# Wechsle immer in das Verzeichnis dieses Skripts (Repository-Root)
-$rootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+# Wechsle zunaechst in das Verzeichnis des Skripts
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $scriptDir
+
+# Ermittle automatisch das tatsaechliche Git-Root-Verzeichnis (egal wie tief das Skript liegt)
+$gitRootRaw = git rev-parse --show-toplevel 2>$null
+if (-not $gitRootRaw -or $LASTEXITCODE -ne 0) {
+    Write-Host "`n[FEHLER] Kein Git-Repository gefunden (weder hier noch in uebergeordneten Ordnern)!" -ForegroundColor Red
+    exit 1
+}
+
+$rootDir = (Resolve-Path $gitRootRaw.Trim()).Path
 Set-Location $rootDir
 
 Write-Host "======================================================" -ForegroundColor Cyan
 Write-Host "   GitHub 1:1 Synchronisation & Push" -ForegroundColor Cyan
 Write-Host "   Root-Ordner: $rootDir" -ForegroundColor DarkGray
+Write-Host "   Skript-Pfad: $scriptDir" -ForegroundColor DarkGray
 Write-Host "======================================================" -ForegroundColor Cyan
 
-# 1. Pruefen, ob ein Git-Repository existiert
-if (-not (Test-Path "$rootDir\.git")) {
-    Write-Host "`n[FEHLER] Kein Git-Repository in $rootDir gefunden!" -ForegroundColor Red
-    exit 1
-}
-
-# 2. Aktuellen Branch ermitteln
+# 1. Aktuellen Branch ermitteln
 $currentBranch = (git branch --show-current).Trim()
 if (-not $currentBranch) {
     $currentBranch = "main"
 }
 Write-Host "Aktueller Branch: $currentBranch" -ForegroundColor Yellow
 
-# 3. 1:1 alle lokalen Aenderungen erfassen (Neu, Modifiziert, Geloescht)
-Write-Host "`n1. Erfasse alle Aenderungen (git add -A)..." -ForegroundColor Yellow
+# 2. 1:1 alle lokalen Aenderungen im gesamten Root-Ordner erfassen (Neu, Modifiziert, Geloescht)
+Write-Host "`n1. Erfasse alle Aenderungen im Root-Ordner (git add -A)..." -ForegroundColor Yellow
 git add -A
 
-# 4. Pruefen, ob Staging Aenderungen enthaelt
+# 3. Pruefen, ob Staging Aenderungen enthaelt
 $hasStagedChanges = (git status --porcelain)
 if ($hasStagedChanges) {
     if ([string]::IsNullOrWhiteSpace($Message)) {
@@ -55,7 +61,7 @@ if ($hasStagedChanges) {
     Write-Host "2. Keine lokalen Aenderungen zum Committen vorhanden." -ForegroundColor Green
 }
 
-# 5. Remote-Aenderungen einholen (rebase verhindert unnoetige Merge-Commits)
+# 4. Remote-Aenderungen einholen (rebase verhindert unnoetige Merge-Commits)
 Write-Host "`n3. Synchronisiere mit origin/$currentBranch (git pull --rebase)..." -ForegroundColor Yellow
 git pull --rebase origin $currentBranch
 if ($LASTEXITCODE -ne 0) {
@@ -63,7 +69,7 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-# 6. Push zu GitHub
+# 5. Push zu GitHub
 Write-Host "`n4. Pushe 1:1 zu GitHub (origin/$currentBranch)..." -ForegroundColor Yellow
 git push origin $currentBranch
 if ($LASTEXITCODE -ne 0) {
