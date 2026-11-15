@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAP-LAB · Variante Chris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F0F07;
+    --flaeche: #20250E;
+    --neon: #83CA67;
+    --neon-glow: #52B916;
+    --gold: #C1A955;
+    --text: #F2EBD9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg) url("/img/greenlether-back1.jpg") center / cover fixed;
+    color: var(--text);
+    font: 400 17px/1.6 "Barlow", system-ui, sans-serif;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(15,15,7,.35), rgba(15,15,7,.92));
+    z-index: -1;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    background: rgba(15,15,7,.8);
+    border-bottom: 1px solid rgba(193,169,85,.25);
+  }
+  .marke {
+    font: 700 1.6rem "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--gold);
+  }
+  .btn {
+    padding: 10px 24px;
+    border: 2px solid var(--neon);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--neon);
+    font: 700 1.05rem "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(82,185,22,.4);
+    transition: background .15s, color .15s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--neon); color: var(--bg); outline: none; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  form {
+    background: rgba(32,37,14,.8);
+    border: 1px solid rgba(193,169,85,.25);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 32px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 96px;
+    resize: vertical;
+    padding: 10px 12px;
+    background: rgba(15,15,7,.7);
+    border: 1px solid rgba(131,202,103,.35);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+  }
+  textarea:focus { outline: 2px solid var(--neon); outline-offset: 1px; }
+  .zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  #meldung { font-size: .9rem; color: var(--gold); }
+  #meldung.fehler { color: #e87a6b; }
+  h2 {
+    margin: 0 0 12px;
+    font: 600 1.35rem "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--gold);
+  }
+  #feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  #feed li {
+    background: rgba(32,37,14,.72);
+    border: 1px solid rgba(193,169,85,.25);
+    border-radius: 10px;
+    padding: 14px 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #feed li.leer { color: rgba(242,235,217,.55); font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <span class="marke">RAP-LAB</span>
+  <button class="btn" type="button" id="nachOben">Anzeige posten</button>
+</header>
+<main>
+  <form id="formular">
+    <label for="text" class="marke" style="font-size:1.1rem">Was suchst oder bietest du?</label>
+    <textarea id="text" maxlength="2000" placeholder="z. B. Suche Producer für Boom-Bap-Beats in Mannheim"></textarea>
+    <div class="zeile">
+      <span id="meldung" role="status"></span>
+      <button class="btn" type="submit" id="senden">Posten</button>
+    </div>
+  </form>
+
+  <h2>Globaler Feed</h2>
+  <ul id="feed"></ul>
+</main>
+<script>
+  const feed = document.getElementById("feed");
+  const text = document.getElementById("text");
+  const meldung = document.getElementById("meldung");
+  const senden = document.getElementById("senden");
+
+  function zeige(msg, fehler) {
+    meldung.textContent = msg;
+    meldung.className = fehler ? "fehler" : "";
+  }
+
+  async function laden() {
+    try {
+      const r = await fetch("/anzeigen");
+      if (!r.ok) throw new Error(await r.text());
+      const liste = await r.json();
+      feed.replaceChildren();
+      if (liste.length === 0) {
+        const li = document.createElement("li");
+        li.className = "leer";
+        li.textContent = "Noch keine Anzeige. Mach den Anfang.";
+        feed.append(li);
+        return;
+      }
+      for (const a of liste.slice().reverse()) {
+        const li = document.createElement("li");
+        li.textContent = a.text; // textContent: kein HTML aus Nutzertext
+        feed.append(li);
+      }
+    } catch (e) {
+      zeige("Feed konnte nicht geladen werden.", true);
+    }
+  }
+
+  document.getElementById("formular").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (text.value.trim() === "") { zeige("Bitte Text eingeben.", true); return; }
+    senden.disabled = true;
+    try {
+      const r = await fetch("/anzeigen", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text.value })
+      });
+      if (!r.ok) throw new Error(await r.text());
+      text.value = "";
+      zeige("Gepostet.", false);
+      await laden();
+    } catch (err) {
+      zeige("Posten fehlgeschlagen.", true);
+    } finally {
+      senden.disabled = false;
+    }
+  });
+
+  document.getElementById("nachOben").addEventListener("click", () => text.focus());
+  laden();
+</script>
+</body>
+</html>
