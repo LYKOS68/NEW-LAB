@@ -3,7 +3,7 @@
 /*
 
 # --- Git ---
-/.gitignore
+/*.gitignore
 /.gitattributes
 
 # --- Projekt ---
