@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "NEW-LAB",
+			"path": "."
+		}
+	],
+	"extensions": {
+		"recommendations": [
+			"golang.go"
+		]
+	}
+}
