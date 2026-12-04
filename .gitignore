@@ -1,33 +1,50 @@
-# Erlaubt-Liste: Im Root wird alles ignoriert, was hier nicht freigegeben ist.
-# Neue Datei oder neuer Ordner im Root -> hier eine "!"-Zeile ergaenzen, sonst wird sie nicht gepusht.
-/*
+# --- Betriebssystem ---
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# --- Git ---
-!/.gitignore
-!/.gitattributes
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# --- Projekt ---
-!/CLAUDE.md
-!/README.md
-!/LICENSE
-
-# --- Backend (Roman) ---
-!/main.go
-!/go.mod
-
-# --- Frontend (Chris) ---
-!/web/
-
-# --- Bilder ---
-!/img/
-
-# --- Doku, Regeln, Werkzeuge ---
-!/docs/
-
-# --- Nie pushen, auch nicht in Unterordnern ---
+# --- Go ---
+# Kompilierte Binaries und Test-Ausgaben
 *.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+# Build-Verzeichnisse
+/bin/
+/build/
+/dist/
+
+# --- Umgebungsvariablen / Secrets ---
+.env
+.env.*
+!.env.example
+*.local
+
+# --- Logs / temporäre Dateien ---
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
 anzeigen.jsonl
 
-# Bewusst NICHT freigegeben (bleiben lokal):
-#   .impeccable/              Design-Pruefwerkzeug, siehe .impeccable/readthis.txt
-#   NEW-LAB.code-workspace    VS-Code-Arbeitsbereich
+# --- Node / Frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+coverage/
+
+# --- Lokale Design-/Prüfwerkzeuge ---
+.impeccable/
