@@ -3,8 +3,8 @@
 /*
 
 # --- Git ---
-!/.gitignore
-!/.gitattributes
+/.gitignore
+/.gitattributes
 
 # --- Projekt ---
 !/CLAUDE.md
