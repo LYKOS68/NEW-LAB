@@ -28,9 +28,18 @@ for /f "tokens=*" %%b in ('git branch --show-current 2^>nul') do set CURRENT_BRA
 if "%CURRENT_BRANCH%"=="" set CURRENT_BRANCH=main
 echo Aktueller Branch: %CURRENT_BRANCH%
 
-:: Alle Aenderungen im gesamten Repository 1:1 erfassen (Neu, Modifiziert, Geloescht)
+:: Getrackte Dateien, die laut .gitignore ignoriert werden sollen, aus dem Index nehmen
+:: (bleiben lokal erhalten, werden aber nicht mehr gepusht)
 echo.
-echo 1. Erfasse alle Aenderungen im Root-Ordner (git add -A)...
+echo 1. Pruefe getrackte Dateien gegen .gitignore...
+for /f "usebackq delims=" %%f in (`git ls-files -ci --exclude-standard`) do (
+    echo    - %%f wird nicht mehr gepusht ^(bleibt lokal^).
+    git rm --cached --quiet -- "%%f"
+)
+
+:: Alle uebrigen Aenderungen im gesamten Repository 1:1 erfassen (Neu, Modifiziert, Geloescht)
+echo.
+echo 2. Erfasse alle Aenderungen im Root-Ordner (git add -A)...
 git add -A
 
 :: Pruefen, ob Aenderungen zum Committen vorhanden sind
@@ -47,15 +56,15 @@ if %HAS_CHANGES% neq 0 (
             set MSG=Sync: %date% %time%
         )
     )
-    echo 2. Committe Aenderungen: "!MSG!"
+    echo 3. Committe Aenderungen: "!MSG!"
     git commit -m "!MSG!"
 ) else (
-    echo 2. Keine neuen lokalen Aenderungen zum Committen.
+    echo 3. Keine neuen lokalen Aenderungen zum Committen.
 )
 
 :: Aktuellen Stand von GitHub abrufen (mit Rebase)
 echo.
-echo 3. Synchronisiere mit origin/%CURRENT_BRANCH% (pull --rebase)...
+echo 4. Synchronisiere mit origin/%CURRENT_BRANCH% (pull --rebase)...
 git pull --rebase origin %CURRENT_BRANCH%
 if %ERRORLEVEL% neq 0 (
     echo.
@@ -66,7 +75,7 @@ if %ERRORLEVEL% neq 0 (
 
 :: 1:1 Push zu GitHub
 echo.
-echo 4. Pushe 1:1 zu GitHub (origin/%CURRENT_BRANCH%)...
+echo 5. Pushe 1:1 zu GitHub (origin/%CURRENT_BRANCH%)...
 git push origin %CURRENT_BRANCH%
 if %ERRORLEVEL% neq 0 (
     echo.
