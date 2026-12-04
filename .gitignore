@@ -1,11 +1,9 @@
-# Erlaubt-Liste: Im Root wird alles ignoriert, was hier nicht freigegeben ist.
-# Neue Datei oder neuer Ordner im Root -> hier eine "!"-Zeile ergaenzen, sonst wird sie nicht gepusht.
 /*
-
-# --- Git ---
 /*.gitignore
 /.gitattributes
-
+.gitignore/*
+.gitignore/
+.gitignore\
 # --- Projekt ---
 !/CLAUDE.md
 !/README.md
